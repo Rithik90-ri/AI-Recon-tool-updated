@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ai-recon-tool
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: RATE_LIMIT_MAX_SCANS
+        value: "3"
+      - key: RATE_LIMIT_WINDOW_SECONDS
+        value: "900"
+      - key: MAX_CONCURRENT_SCANS
+        value: "3"

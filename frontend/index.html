@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>recon:// AI Automated Recon Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script>
+  // Apply saved theme before first paint to avoid a flash of the wrong theme.
+  (function () {
+    try {
+      var saved = localStorage.getItem("recon-theme");
+      document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  })();
+</script>
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wordmark">
+    <span class="wordmark-bracket">[</span>recon<span class="wordmark-accent">://</span><span class="wordmark-bracket">]</span>
+  </div>
+  <div class="topbar-sub">AI-augmented reconnaissance for authorized security testing</div>
+
+  <div class="topbar-controls">
+    <button id="theme-toggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="target-panel" aria-label="Scan target">
+    <label class="prompt-label" for="target-input">
+      <span class="prompt-glyph">$</span> target
+    </label>
+    <div class="input-row">
+      <input id="target-input" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" />
+      <button id="scan-btn" class="btn-primary">
+        <span class="btn-label">run recon</span>
+      </button>
+    </div>
+    <p class="legal-note">Only scan domains you own or are explicitly authorized to test.</p>
+  </section>
+
+  <section class="terminal-panel" aria-label="Live scan log">
+    <div class="panel-head">
+      <span class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        live log
+      </span>
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">idle</span>
+    </div>
+    <div id="terminal" class="terminal">
+      <div class="terminal-line terminal-hint">// waiting for target — recon phases will stream here as they run</div>
+    </div>
+  </section>
+
+  <section class="results-grid" id="results-grid" aria-label="Findings">
+    <!-- cards injected by app.js -->
+  </section>
+
+  <section class="summary-panel" id="summary-panel" hidden aria-label="Risk summary">
+    <div class="summary-head">
+      <div class="risk-gauge" id="risk-gauge"></div>
+      <div class="summary-head-text">
+        <div id="overall-risk-tag" class="overall-risk-tag none">no data</div>
+        <div class="badge-row" id="risk-badges"></div>
+      </div>
+      <div class="summary-actions">
+        <button id="export-btn" class="btn-ghost">export json</button>
+      </div>
+    </div>
+    <p id="summary-narrative" class="narrative"></p>
+    <div id="findings-list" class="findings-list"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  built for authorized recon &amp; pentest education · not a substitute for manual testing
+</footer>
+
+<script src="theme.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
